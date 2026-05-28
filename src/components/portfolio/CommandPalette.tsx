@@ -18,9 +18,7 @@ export function CommandPalette() {
     return () => window.removeEventListener("keydown", handler);
   }, []);
 
-  const filtered = SECTIONS.filter((s) =>
-    s.label.toLowerCase().includes(query.toLowerCase())
-  );
+  const filtered = SECTIONS.filter((s) => s.label.toLowerCase().includes(query.toLowerCase()));
 
   const go = (id: string) => {
     setOpen(false);

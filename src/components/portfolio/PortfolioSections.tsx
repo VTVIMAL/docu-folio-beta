@@ -1,8 +1,5 @@
 import { useState } from "react";
 import {
-  Github,
-  Linkedin,
-  Twitter,
   Mail,
   ArrowRight,
   Copy,
@@ -52,16 +49,13 @@ export function HeroSection() {
 
         <h1 className="text-balance text-5xl font-semibold tracking-tight text-foreground sm:text-6xl lg:text-7xl">
           Building thoughtful{" "}
-          <span className="text-muted-foreground">
-            interfaces &amp; product systems
-          </span>{" "}
-          for the modern web.
+          <span className="text-muted-foreground">interfaces &amp; product systems</span> for the
+          modern web.
         </h1>
 
         <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
-          I'm Alex Carter — a full-stack engineer focused on design systems,
-          dashboards, and developer tools. I help product teams ship fast,
-          accessible, and durable software.
+          I'm Alex Carter — a full-stack engineer focused on design systems, dashboards, and
+          developer tools. I help product teams ship fast, accessible, and durable software.
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -83,9 +77,9 @@ export function HeroSection() {
 
         <div className="mt-10 flex items-center gap-1">
           {[
-            { href: "https://github.com", icon: Github, label: "GitHub" },
-            { href: "https://linkedin.com", icon: Linkedin, label: "LinkedIn" },
-            { href: "https://twitter.com", icon: Twitter, label: "Twitter" },
+            { href: "https://github.com", icon: Code2, label: "GitHub" },
+            { href: "https://linkedin.com", icon: Layers, label: "LinkedIn" },
+            { href: "https://twitter.com", icon: Send, label: "Twitter" },
             { href: `mailto:${EMAIL}`, icon: Mail, label: "Email" },
           ].map((s) => (
             <a
@@ -110,9 +104,7 @@ export function HeroSection() {
             { k: "100%", v: "Lighthouse focus" },
           ].map((s) => (
             <div key={s.v} className="bg-card p-5">
-              <div className="text-2xl font-semibold tracking-tight text-foreground">
-                {s.k}
-              </div>
+              <div className="text-2xl font-semibold tracking-tight text-foreground">{s.k}</div>
               <div className="mt-1 text-xs text-muted-foreground">{s.v}</div>
             </div>
           ))}
@@ -165,14 +157,15 @@ export function AboutSection() {
       <div className="grid gap-10 lg:grid-cols-2">
         <div className="space-y-4 text-sm leading-relaxed text-muted-foreground">
           <p>
-            Originally trained as an industrial designer, I moved into software
-            seven years ago and never looked back. Today I split my time between
-            building products and writing about the systems behind them.
+            Originally trained as an industrial designer, I moved into software seven years ago and
+            never looked back. Today I split my time between building products and writing about the
+            systems behind them.
           </p>
           <p>
-            My philosophy is simple: <span className="text-foreground">ship the boring parts well</span>.
-            Loading states, empty states, keyboard shortcuts, error messages —
-            these are not afterthoughts. They are the product.
+            My philosophy is simple:{" "}
+            <span className="text-foreground">ship the boring parts well</span>. Loading states,
+            empty states, keyboard shortcuts, error messages — these are not afterthoughts. They are
+            the product.
           </p>
           <div className="mt-6 flex items-center gap-4 text-xs text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">
@@ -194,9 +187,7 @@ export function AboutSection() {
                 <span className="absolute -left-[27px] top-1 flex h-3 w-3 items-center justify-center rounded-full border border-border bg-card">
                   <span className="h-1.5 w-1.5 rounded-full bg-brand" />
                 </span>
-                <div className="font-mono text-xs text-muted-foreground">
-                  {t.year}
-                </div>
+                <div className="font-mono text-xs text-muted-foreground">{t.year}</div>
                 <div className="text-sm text-foreground">{t.title}</div>
               </li>
             ))}
@@ -347,9 +338,7 @@ export function ProjectsSection() {
                 {p.title}
                 <ArrowUpRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" />
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                {p.desc}
-              </p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
               <div className="mt-4 flex flex-wrap gap-1.5">
                 {p.stack.map((s) => (
                   <span
@@ -371,7 +360,7 @@ export function ProjectsSection() {
                   href="#"
                   className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-background px-3 text-xs font-medium transition-colors hover:bg-accent"
                 >
-                  <Github className="h-3 w-3" /> Source
+                  <Code2 className="h-3 w-3" /> Source
                 </a>
               </div>
             </div>
@@ -416,17 +405,12 @@ export function ExperienceSection() {
       role: "Frontend Developer",
       company: "Studio Norm",
       time: "2018 — 2020",
-      points: [
-        "Delivered 20+ marketing sites for design-led clients in Europe",
-      ],
+      points: ["Delivered 20+ marketing sites for design-led clients in Europe"],
     },
   ];
   return (
     <Section id="experience">
-      <SectionHeader
-        eyebrow="04 · Experience"
-        title="A timeline of teams and roles."
-      />
+      <SectionHeader eyebrow="04 · Experience" title="A timeline of teams and roles." />
       <div className="space-y-3">
         {jobs.map((j) => (
           <div
@@ -438,9 +422,7 @@ export function ExperienceSection() {
             </div>
             <div>
               <div className="flex flex-wrap items-baseline gap-x-2">
-                <h3 className="text-base font-semibold text-foreground">
-                  {j.role}
-                </h3>
+                <h3 className="text-base font-semibold text-foreground">{j.role}</h3>
                 <span className="text-sm text-muted-foreground">· {j.company}</span>
               </div>
               <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground">
@@ -461,12 +443,36 @@ export function ExperienceSection() {
 
 export function ServicesSection() {
   const services = [
-    { icon: Code2, title: "Web development", desc: "Production-grade React, TypeScript, and modern tooling." },
-    { icon: Layers, title: "UI implementation", desc: "Pixel-honest builds from Figma — accessible by default." },
-    { icon: LayoutDashboard, title: "Dashboards & admin", desc: "Internal tools that ops teams actually enjoy using." },
-    { icon: Server, title: "Full-stack apps", desc: "End-to-end products: schema, API, frontend, deploys." },
-    { icon: Gauge, title: "Performance audits", desc: "Lighthouse, bundle, and DB query work that pays off." },
-    { icon: ShieldCheck, title: "Engineering review", desc: "Code, architecture, and process reviews for teams." },
+    {
+      icon: Code2,
+      title: "Web development",
+      desc: "Production-grade React, TypeScript, and modern tooling.",
+    },
+    {
+      icon: Layers,
+      title: "UI implementation",
+      desc: "Pixel-honest builds from Figma — accessible by default.",
+    },
+    {
+      icon: LayoutDashboard,
+      title: "Dashboards & admin",
+      desc: "Internal tools that ops teams actually enjoy using.",
+    },
+    {
+      icon: Server,
+      title: "Full-stack apps",
+      desc: "End-to-end products: schema, API, frontend, deploys.",
+    },
+    {
+      icon: Gauge,
+      title: "Performance audits",
+      desc: "Lighthouse, bundle, and DB query work that pays off.",
+    },
+    {
+      icon: ShieldCheck,
+      title: "Engineering review",
+      desc: "Code, architecture, and process reviews for teams.",
+    },
   ];
   return (
     <Section id="services">
@@ -482,12 +488,8 @@ export function ServicesSection() {
             className="group relative bg-card p-6 transition-colors hover:bg-accent/40"
           >
             <s.icon className="h-5 w-5 text-brand" />
-            <h3 className="mt-4 text-sm font-semibold text-foreground">
-              {s.title}
-            </h3>
-            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-              {s.desc}
-            </p>
+            <h3 className="mt-4 text-sm font-semibold text-foreground">{s.title}</h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
             <Zap className="absolute right-5 top-5 h-3.5 w-3.5 text-muted-foreground/0 transition-colors group-hover:text-brand" />
           </div>
         ))}
@@ -584,9 +586,7 @@ export function BlogSection() {
               i !== posts.length - 1 ? "border-b border-border" : ""
             }`}
           >
-            <span className="w-20 shrink-0 font-mono text-xs text-muted-foreground">
-              {p.date}
-            </span>
+            <span className="w-20 shrink-0 font-mono text-xs text-muted-foreground">{p.date}</span>
             <span className="hidden w-32 shrink-0 sm:block">
               <span className="rounded-md border border-border bg-background px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
                 {p.cat}
@@ -659,9 +659,9 @@ export function ContactSection() {
             </div>
             <div className="mt-3 space-y-2">
               {[
-                { icon: Github, label: "github.com/alexcarter", href: "#" },
-                { icon: Linkedin, label: "linkedin.com/in/alexcarter", href: "#" },
-                { icon: Twitter, label: "@alexcarter", href: "#" },
+                { icon: Code2, label: "github.com/alexcarter", href: "#" },
+                { icon: Layers, label: "linkedin.com/in/alexcarter", href: "#" },
+                { icon: Send, label: "@alexcarter", href: "#" },
               ].map((s) => (
                 <a
                   key={s.label}

@@ -1,21 +1,27 @@
 import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 
+function getInitialDarkMode() {
+  if (typeof window === "undefined") {
+    return false;
+  }
+
+  const saved = localStorage.getItem("theme");
+  const prefers = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+  return saved ? saved === "dark" : prefers;
+}
+
 export function ThemeToggle() {
-  const [dark, setDark] = useState(false);
+  const [dark, setDark] = useState(getInitialDarkMode);
 
   useEffect(() => {
-    const saved = localStorage.getItem("theme");
-    const prefers = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const isDark = saved ? saved === "dark" : prefers;
-    setDark(isDark);
-    document.documentElement.classList.toggle("dark", isDark);
-  }, []);
+    document.documentElement.classList.toggle("dark", dark);
+  }, [dark]);
 
   const toggle = () => {
     const next = !dark;
     setDark(next);
-    document.documentElement.classList.toggle("dark", next);
     localStorage.setItem("theme", next ? "dark" : "light");
   };
 
